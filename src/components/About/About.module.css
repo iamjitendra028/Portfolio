@@ -1,0 +1,191 @@
+.aboutSection {
+  padding: 90px 20px 40px;
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+}
+
+.aboutContent {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.sectionTitle {
+  font-size: 3rem;
+  font-weight: 700;
+  margin: 0 auto 1.5rem auto;
+  text-align: center;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  background-image: linear-gradient(to right, #2dd4bf, #60a5fa, #9333ea);
+  width: max-content;
+}
+
+.aboutGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.profileCard {
+  background: rgba(10, 22, 16, 0.9);
+  border: 1px solid var(--card-border);
+  border-radius: 20px;
+  padding: 2rem;
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+  position: relative;
+  z-index: 1;
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+.profileImageWrapper {
+  width: 280px;
+  height: 300px;
+  flex-shrink: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #1cf2b422 0%, #0db88500 100%);
+  border: 1px solid rgba(28, 242, 180, 0.2);
+}
+
+.profileImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.profileInfo {
+  flex: 1;
+}
+
+.name {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--accent-color);
+  margin-bottom: 0.2rem;
+  letter-spacing: -0.5px;
+}
+
+.role {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 1rem;
+}
+
+.bioContainer {
+  margin-bottom: 1.2rem;
+}
+
+.paragraph {
+  color: #a0aab2;
+  line-height: 1.5;
+  font-size: 0.95rem;
+  margin-bottom: 0.8rem;
+}
+
+.paragraph:last-child {
+  margin-bottom: 0;
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.8rem;
+  margin-bottom: 1.5rem;
+}
+
+.statBox {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  padding: 0.8rem 0.5rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  transition: all 0.3s ease;
+}
+
+.statBox:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(28, 242, 180, 0.3);
+}
+
+.statLabel {
+  font-size: 0.75rem;
+  color: #a0aab2;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.statValue {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.buttonGroup {
+  display: flex;
+  gap: 1rem;
+}
+
+.primaryBtn {
+  background: #fff;
+  color: #030a06;
+  padding: 0.7rem 1.5rem;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+}
+
+.primaryBtn:hover {
+  background: #f0f0f0;
+  transform: translateY(-2px);
+}
+
+.secondaryBtn {
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 0.7rem 1.5rem;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+}
+
+.secondaryBtn:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: #fff;
+}
+
+@media (max-width: 968px) {
+  .profileCard {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 2rem;
+  }
+  
+  .profileImageWrapper {
+    width: 200px;
+    height: 200px;
+  }
+  
+  .statsGrid {
+    grid-template-columns: 1fr;
+  }
+  
+  .buttonGroup {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+}

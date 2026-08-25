@@ -1,0 +1,81 @@
+.shapesContainer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.shape {
+  position: absolute;
+}
+
+.shape1 {
+  top: 20%;
+  right: 10%;
+  width: 70px;
+  height: 70px;
+  animation: floatA 22s ease-in-out infinite;
+}
+
+.shape2 {
+  bottom: 30%;
+  left: 8%;
+  width: 40px;
+  height: 40px;
+  animation: floatB 18s ease-in-out infinite;
+}
+
+.shape3 {
+  top: 65%;
+  right: 20%;
+  width: 50px;
+  height: 50px;
+  animation: floatA 25s ease-in-out infinite reverse;
+}
+
+.ring {
+  width: 100%;
+  height: 100%;
+  border: 1.5px solid rgba(77, 166, 255, 0.08);
+  border-radius: 50%;
+  animation: spin 15s linear infinite;
+}
+
+.diamond {
+  width: 70%;
+  height: 70%;
+  margin: 15%;
+  border: 1px solid rgba(147, 51, 234, 0.08);
+  transform: rotate(45deg);
+  animation: spin 20s linear infinite reverse;
+}
+
+.hexagon {
+  width: 100%;
+  height: 100%;
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  background: rgba(28, 242, 180, 0.03);
+  animation: spin 28s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes floatA {
+  0%, 100% { transform: translateY(0) translateX(0); }
+  50% { transform: translateY(-25px) translateX(15px); }
+}
+
+@keyframes floatB {
+  0%, 100% { transform: translateY(0) translateX(0); }
+  50% { transform: translateY(20px) translateX(-15px); }
+}
+
+@media (max-width: 768px) {
+  .shapesContainer {
+    display: none;
+  }
+}

@@ -1,0 +1,1584 @@
+# The Ultimate React & Framer Motion Portfolio Developer's Blueprint (2026 Edition)
+
+Welcome to the comprehensive, production-ready developer guide for building a premium, high-converting professional developer portfolio. This guide contains the complete structural architecture, precise animation specifications, package settings, and full codebase files for every single component and section described in the master tutorial [1, 2].
+
+---
+
+## 1. Project Initialization & Architecture
+
+### Dependency Setup [23, 24]
+To create a lightning-fast application, use Vite with React and JavaScript [16]. Run the following commands in your terminal to initialize and install all required modules [16, 24]:
+
+```bash
+# Initialize a new React app with Vite
+npm create vite@latest my-portfolio -- --template react
+
+# Navigate into project directory
+cd my-portfolio
+
+# Install core dependencies
+npm install react-icons framer-motion react-router-dom @emailjs/browser
+```
+
+### Folder Structure Setup [27, 28]
+Organize your workspace with a clean, modular structure. Run these commands inside your project's `/src` directory to create the folder hierarchy and files [27, 28]:
+
+```bash
+mkdir components sections
+touch components/ParticlesBackground.jsx components/CustomCursor.jsx components/Navbar.jsx components/OverlayMenu.jsx components/IntroAnimation.jsx
+touch sections/Home.jsx sections/About.jsx sections/Skills.jsx sections/Projects.jsx sections/Experience.jsx sections/Testimonials.jsx sections/Contact.jsx sections/Footer.jsx
+```
+
+---
+
+## 2. Global Styling & Typography
+
+### Typography Integration [25, 26]
+To establish an elegant, premium editorial design, add the **Poppins** (for general body text) and **Roboto** (for headings) fonts to your project [25, 26].
+
+In your `index.html` head section, embed Google Fonts [26]:
+```html
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:ital,wght@0,400;0,500;0,700;1,400;1,700&display=swap" rel="stylesheet">
+```
+
+In your `/src/index.css` file, reset the default styling and declare font-families globally [20, 26, 35]:
+```css
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: 'Poppins', sans-serif;
+    background-color: black;
+    color: white;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Roboto', sans-serif;
+  }
+}
+
+@layer utilities {
+  .gradient-bg {
+    background: linear-gradient(-45deg, #302b63, #0bf8f8, #1cd8d2);
+  }
+}
+```
+
+---
+
+## 3. High-Fidelity Interactive Components
+
+### 3.1 Particles Background (`ParticlesBackground.jsx`) [37-53]
+A canvas-based mathematical particle field that floats gracefully in the background, complete with window-resize triggers and a mathematical wrap-around warp boundary [37, 46, 49, 50]:
+
+```javascript
+import React, { useEffect, useRef } from 'react';
+
+export default function ParticlesBackground() {
+  const canvasRef = useRef(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    const particleCount = 50; // Balanced for premium performance [40]
+    const colors = ['rgba(255, 255, 255, 0.7)']; // Premium white-glowing fields [40]
+    let animationId;
+
+    class Particle {
+      constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.radius = Math.random() * 2 + 1; // 1px to 3px range [42]
+        this.color = colors[Math.floor(Math.random() * colors.length)];
+        this.speedX = (Math.random() - 0.5) * 0.5; // Ultra-slow elegant horizontal drift [43]
+        this.speedY = (Math.random() - 0.5) * 0.5; // Ultra-slow elegant vertical drift [43]
+      }
+
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+        ctx.shadowBlur = 10;
+        ctx.shadowColor = this.color;
+        ctx.fillStyle = this.color;
+        ctx.fill();
+      }
+
+      update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+
+        // Wrap-around warp system [46]
+        if (this.x < 0) this.x = canvas.width;
+        if (this.x > canvas.width) this.x = 0;
+        if (this.y < 0) this.y = canvas.height;
+        if (this.y > canvas.height) this.y = 0;
+
+        this.draw();
+      }
+    }
+
+    function createParticles() {
+      particles = [];
+      for (let i = 0; i < particleCount; i++) {
+        particles.push(new Particle());
+      }
+    }
+
+    function handleResize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      createParticles();
+    }
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    createParticles();
+
+    window.addEventListener('resize', handleResize);
+
+    function animate(now) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height); // Performance clean-frame render [51]
+      particles.forEach((p) => p.update());
+      animationId = requestAnimationFrame(animate);
+    }
+    animate();
+
+    return () => {
+      cancelAnimationFrame(animationId);
+      window.removeEventListener('resize', handleResize);
+    };
+  }, []);
+
+  return (
+    <canvas
+      ref={canvasRef}
+      className="fixed top-0 left-0 w-full h-full pointer-events-none z-0"
+    />
+  );
+}
+```
+
+---
+
+### 3.2 Custom Cursor (`CustomCursor.jsx`) [55-60]
+Adds an ambient gradient blob that tracks the user's physical cursor with zero-latency offset compensation [56, 57, 60]:
+
+```javascript
+import React, { useState, useEffect } from 'react';
+
+export default function CustomCursor() {
+  const [position, setPosition] = useState({ x: 0, y: 0 });
+
+  useEffect(() => {
+    const moveHandler = (e) => {
+      setPosition({ x: e.clientX, y: e.clientY });
+    };
+
+    window.addEventListener('mousemove', moveHandler);
+    return () => {
+      window.removeEventListener('mousemove', moveHandler);
+    };
+  }, []);
+
+  return (
+    <div className="pointer-events-none fixed top-0 left-0 z-9999">
+      <div
+        className="w-20 h-20 rounded-full bg-gradient-to-r from-pink-500 to-blue-500 opacity-80 blur-3xl transition-transform duration-75"
+        style={{
+          transform: `translate(${position.x - 40}px, ${position.y - 40}px)`, // -40px offset centers the glow [60, 61]
+        }}
+      />
+    </div>
+  );
+}
+```
+
+---
+
+### 3.3 Dynamic Header & Navigation Menu (`Navbar.jsx` & `OverlayMenu.jsx`) [61-103]
+This component implements an intelligent Auto-Hide system. The navbar is always visible on the Home section [90]. When scrolling down on inner sections, it hides automatically; scrolling up displays it immediately with a 3-second hold timer before hiding again [90, 96, 99]. Clicking the menu opens the custom geometric circular masking menu [74].
+
+#### `Navbar.jsx` [61-73, 91-102]
+```javascript
+import React, { useState, useEffect, useRef } from 'react';
+import { FiMenu } from 'react-icons/fi';
+import OverlayMenu from './OverlayMenu';
+
+export default function Navbar() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [visible, setVisible] = useState(true);
+  const [forceVisible, setForceVisible] = useState(false);
+  const lastScrollY = useRef(0);
+  const timerId = useRef(null);
+
+  useEffect(() => {
+    const homeSection = document.querySelector('#home');
+    if (!homeSection) return;
+
+    // Intersection observer determines if user is on the main hero screen [93, 94]
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        const isHome = entry.isIntersecting;
+        setForceVisible(isHome);
+        if (isHome) setVisible(true);
+      },
+      { threshold: 0.1 }
+    );
+
+    observer.observe(homeSection);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (forceVisible) {
+        setVisible(true);
+        return;
+      }
+
+      const currentScrollY = window.scrollY;
+      const scrollingUp = currentScrollY < lastScrollY.current;
+
+      if (scrollingUp) {
+        setVisible(true);
+        // Reset and establish 3s visibility hold [98, 99]
+        if (timerId.current) clearTimeout(timerId.current);
+        timerId.current = setTimeout(() => {
+          if (window.scrollY > 100) setVisible(false);
+        }, 3000);
+      } else {
+        setVisible(false); // Hide immediately on scroll-down [97, 98]
+      }
+
+      lastScrollY.current = currentScrollY;
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      if (timerId.current) clearTimeout(timerId.current);
+    };
+  }, [forceVisible]);
+
+  return (
+    <>
+      <OverlayMenu isOpen={menuOpen} onClose={() => setMenuOpen(false)} />
+      <nav
+        className={`fixed top-0 left-0 w-full flex items-center justify-between px-6 py-4 z-50 transition-transform duration-300 ${
+          visible ? 'translate-y-0' : '-translate-y-full'
+        }`}
+      >
+        <div className="flex items-center space-x-2">
+          <img src="/assets/logo.png" alt="Logo" className="w-8 h-8" />
+          <span className="text-2xl font-bold text-white hidden sm:block">Gaurav</span>
+        </div>
+
+        <div className="absolute lg:left-1/2 lg:-translate-x-1/2">
+          <button
+            onClick={() => setMenuOpen(true)}
+            className="text-white text-3xl focus:outline-none"
+            aria-label="Open Menu"
+          >
+            <FiMenu />
+          </button>
+        </div>
+
+        <div className="hidden lg:block">
+          <a
+            href="#contact"
+            className="bg-gradient-to-r from-pink-500 to-blue-500 text-white px-5 py-2 rounded-full font-medium shadow-lg hover:opacity-90 transition-opacity duration-300"
+          >
+            Reach Out
+          </a>
+        </div>
+      </nav>
+    </>
+  );
+}
+```
+
+#### `OverlayMenu.jsx` [74-89]
+An entry/exit radial circle-clipping layout that changes its geometric mask position based on whether the device is mobile (clips from the top-right corner near the hamburger menu) or desktop (clips from the screen center) [85, 86, 87].
+
+```javascript
+import React from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { FiX } from 'react-icons/fi';
+
+export default function OverlayMenu({ isOpen, onClose }) {
+  const isMobile = typeof window !== 'undefined' && window.innerWidth < 1024;
+  
+  // Radial animation coordinates based on device type [85, 86]
+  const origin = isMobile ? '95% 8%' : '50% 8%'; 
+
+  const items = ['Home', 'About', 'Skills', 'Projects', 'Experience', 'Testimonials', 'Contact'];
+
+  return (
+    <AnimatePresence onExitComplete={onClose}>
+      {isOpen && (
+        <motion.div
+          initial={{ clipPath: `circle(0% at ${origin})` }}
+          animate={{ clipPath: `circle(150% at ${origin})` }}
+          exit={{ clipPath: `circle(0% at ${origin})` }}
+          transition={{ duration: 0.7, ease: [0.4, 0, 0.2, 1] }} // Elegant easing curves [88]
+          className="fixed inset-0 flex items-center justify-center z-50 bg-black/95 overflow-hidden"
+        >
+          <button
+            onClick={onClose}
+            className="absolute top-6 right-6 text-white text-3xl focus:outline-none"
+            aria-label="Close Menu"
+          >
+            <FiX />
+          </button>
+
+          <ul className="space-y-6 text-center">
+            {items.map((item, index) => (
+              <motion.li
+                key={item}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.3 + index * 0.1 }}
+                className="list-none"
+              >
+                <a
+                  href={`#${item.toLowerCase()}`}
+                  onClick={onClose}
+                  className="text-4xl text-white font-semibold hover:text-pink-500 transition-colors duration-300"
+                >
+                  {item}
+                </a>
+              </motion.li>
+            ))}
+          </ul>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}
+```
+
+---
+
+### 3.4 Welcome Screen Transition Loader (`IntroAnimation.jsx`) [159-177]
+Shows a rapid progression of multilingual greetings on load [159]. The transitions are fast (180ms) for initial words, but slow down for the final word, holding on the screen for 300ms before sliding up using a realistic inertia bezier curve [164, 166, 172]:
+
+```javascript
+import React, { useState, useEffect, useMemo } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+
+export default function IntroAnimation({ onFinish }) {
+  const [index, setIndex] = useState(0);
+  const [visible, setVisible] = useState(true);
+
+  const greetings = useMemo(
+    () => ['Hello', 'Namaste', 'Bonjour', 'Ciao', 'Hola', 'Konnichiwa'],
+    []
+  );
+
+  useEffect(() => {
+    if (index < greetings.length - 1) {
+      // Rapid iteration (180ms) for the initial words [164]
+      const id = setTimeout(() => {
+        setIndex((prev) => prev + 1);
+      }, 180);
+      return () => clearTimeout(id);
+    } else {
+      // Extended pause (300ms) on the final word [166]
+      const t = setTimeout(() => {
+        setVisible(false);
+      }, 300);
+      return () => clearTimeout(t);
+    }
+  }, [index, greetings]);
+
+  return (
+    <AnimatePresence onExitComplete={onFinish}>
+      {visible && (
+        <motion.div
+          initial={{ y: 0 }}
+          exit={{ y: '-100%' }}
+          transition={{ duration: 1.05, ease: [0.22, 1, 0.36, 1] }} // Premium inertia curve [172]
+          className="fixed inset-0 z-9999 flex items-center justify-center bg-black text-white overflow-hidden"
+        >
+          <AnimatePresence mode="wait">
+            <motion.h1
+              key={index}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -20 }}
+              transition={{ duration: 0.12 }}
+              className="text-5xl sm:text-7xl lg:text-8xl font-bold"
+            >
+              {greetings[index]}
+            </motion.h1>
+          </AnimatePresence>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}
+```
+
+---
+
+## 4. Main Portfolio Layout & Content Sections
+
+### 4.1 Home / Hero (`Home.jsx`) [107-158]
+Features a split-layout grid [115], ambient drifting gradient blobs with a pulse effect [110, 112, 113], a customized typewriter script with 40ms deleting and 60ms typing speeds [125, 126], and interactive social widgets that scale with physical spring animations [146, 147]:
+
+```javascript
+import React, { useState, useEffect, useMemo } from 'react';
+import { motion } from 'framer-motion';
+import { FaTwitter, FaLinkedin, FaGithub } from 'react-icons/fa';
+import ParticlesBackground from '../components/ParticlesBackground';
+
+export default function Home() {
+  const roles = useMemo(() => ['Software Developer', 'Full Stack Engineer'], []);
+  const [index, setIndex] = useState(0);
+  const [subIndex, setSubIndex] = useState(0);
+  const [deleting, setDeleting] = useState(false);
+
+  // Advanced Typewriter Physics [119-126]
+  useEffect(() => {
+    const currentWord = roles[index];
+    
+    if (!deleting && subIndex === currentWord.length) {
+      const holdTimer = setTimeout(() => setDeleting(true), 1200); // 1.2s pause on full type [123]
+      return () => clearTimeout(holdTimer);
+    }
+
+    if (deleting && subIndex === 0) {
+      setDeleting(false);
+      setIndex((prev) => (prev + 1) % roles.length);
+      return;
+    }
+
+    const speed = deleting ? 40 : 60; // Faster deleting, standard typing [125, 126]
+    const timer = setTimeout(() => {
+      setSubIndex((prev) => prev + (deleting ? -1 : 1));
+    }, speed);
+
+    return () => clearTimeout(timer);
+  }, [subIndex, deleting, index, roles]);
+
+  const socialLinks = [
+    { icon: <FaTwitter />, url: 'https://twitter.com', label: 'Twitter' },
+    { icon: <FaLinkedin />, url: 'https://linkedin.com', label: 'LinkedIn' },
+    { icon: <FaGithub />, url: 'https://github.com', label: 'GitHub' },
+  ];
+
+  const blobVariants = {
+    initial: { scale: 1, filter: 'drop-shadow(0px 0px 0px rgba(0,0,0,0))' },
+    hover: {
+      scale: 1.2,
+      y: -3,
+      filter: 'drop-shadow(0px 8px 13px rgba(13,136,204,0.9))',
+      transition: { type: 'spring', stiffness: 300, damping: 15 },
+    },
+    tap: { scale: 0.95, y: 0 },
+  };
+
+  return (
+    <section id="home" className="relative w-full h-screen bg-black overflow-hidden flex items-center">
+      <ParticlesBackground />
+
+      {/* Decorative Blur Ambient Blobs [110, 112, 113] */}
+      <div className="absolute top-[-8%] left-[-8%] w-[70vw] sm:w-[50vw] md:w-[40vw] max-w-[500px] h-[70vw] sm:h-[50vw] md:h-[40vw] max-h-[500px] rounded-full bg-gradient-to-r from-purple-800 to-blue-500 opacity-30 blur-[100px] animate-pulse" />
+      <div className="absolute bottom-0 right-0 w-[70vw] sm:w-[50vw] md:w-[40vw] max-w-[500px] h-[70vw] sm:h-[50vw] md:h-[40vw] max-h-[500px] rounded-full bg-gradient-to-r from-blue-500 to-teal-500 opacity-30 blur-[130px] animate-pulse" style={{ animationDelay: '500ms' }} />
+
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 items-center h-full pt-16">
+        {/* Left Section */}
+        <div className="flex flex-col justify-center text-center lg:text-left">
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="text-lg sm:text-2xl lg:text-4xl font-semibold text-white tracking-wide"
+          >
+            <span>I'm a </span>
+            <span className="text-blue-400 font-bold">{roles[index].substring(0, subIndex)}</span>
+            <span className="inline-block w-[2px] h-[1em] ml-1 bg-white animate-pulse align-middle" />
+          </motion.div>
+
+          <motion.h1
+            initial={{ opacity: 0, y: 40 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1 }}
+            className="text-4xl sm:text-5xl lg:text-7xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-teal-400 via-blue-500 to-purple-600 drop-shadow-lg"
+          >
+            Hello, I'm <br />
+            <span className="text-white">Gaurav Gupta</span>
+          </motion.h1>
+
+          <motion.p
+            initial={{ opacity: 0, y: 2 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.4, duration: 0.8 }}
+            className="mt-6 text-base sm:text-lg text-gray-300 max-w-2xl mx-auto lg:mx-0"
+          >
+            Crafting premium interactive digital experiences using modern stacks. Focused on performance, smooth animations, and solid clean code structures.
+          </motion.p>
+
+          {/* Action CTAs */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.8, duration: 0.8 }}
+            className="mt-10 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-6"
+          >
+            <a
+              href="#projects"
+              className="px-6 py-3 rounded-full font-medium text-lg text-white bg-gradient-to-r from-pink-500 to-blue-500 shadow-lg hover:scale-105 transition-all duration-300"
+            >
+              View My Work
+            </a>
+            <a
+              href="/assets/resume.pdf"
+              download
+              className="px-6 py-3 rounded-full font-medium text-lg text-black bg-white shadow-lg hover:bg-gray-200 hover:scale-105 transition-all duration-300"
+            >
+              My Resume
+            </a>
+          </motion.div>
+
+          {/* Social Widgets */}
+          <div className="mt-10 flex items-center justify-center lg:justify-start gap-5 text-2xl">
+            {socialLinks.map((link) => (
+              <motion.a
+                key={link.label}
+                href={link.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                variants={blobVariants}
+                initial="initial"
+                whileHover="hover"
+                whileTap="tap"
+                className="text-gray-300 hover:text-white"
+                aria-label={link.label}
+              >
+                {link.icon}
+              </motion.a>
+            ))}
+          </div>
+        </div>
+
+        {/* Right Section */}
+        <div className="hidden lg:flex relative justify-end items-center h-full">
+          {/* Backlit Ambient Glow */}
+          <div className="absolute right-[-10px] top-1/2 -translate-y-1/2 w-[22vh] max-w-[410px] h-[40vh] max-h-[760px] rounded-[50%] bg-gradient-to-tr from-pink-500 via-blue-500 to-teal-400 opacity-[0.32] blur-[38px] pointer-events-none" />
+          <motion.img
+            initial={{ opacity: 0, y: 40, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ delay: 0.2, duration: 0.8 }}
+            src="/assets/avatar.png"
+            alt="Gaurav Gupta"
+            className="absolute right-[-30px] top-1/2 -translate-y-1/2 select-none pointer-events-none object-contain max-h-[90vh]"
+          />
+        </div>
+      </div>
+    </section>
+  );
+}
+```
+
+---
+
+### 4.2 About Me (`About.jsx`) [180-217]
+Presents descriptive professional details [178], dynamic stats boxes [201], and hover effects that scale the user profile picture gracefully on desktop [213]:
+
+```javascript
+import React, { useMemo } from 'react';
+import { motion } from 'framer-motion';
+
+export default function About() {
+  const stats = useMemo(
+    () => [
+      { label: 'Experience', value: '+1 Years' },
+      { label: 'Specialty', value: 'Full Stack' },
+      { label: 'Focus', value: 'Performance & UX' },
+    ],
+    []
+  );
+
+  return (
+    <section id="about" className="relative min-h-screen w-full flex items-center justify-center bg-black text-white overflow-hidden py-20">
+      {/* Decorative Blurs */}
+      <div className="absolute top-[-10%] left-[-10%] w-[360px] h-[360px] rounded-full bg-gradient-to-r from-purple-800 to-blue-500 opacity-20 blur-[120px] pointer-events-none" />
+      <div className="absolute bottom-0 right-10 w-[420px] h-[420px] rounded-full bg-gradient-to-r from-blue-500 to-teal-500 opacity-15 blur-[140px] pointer-events-none animate-pulse" />
+
+      <div className="relative z-10 w-full max-w-6xl mx-auto px-6 flex flex-col gap-12">
+        {/* Main upper split grid */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.4 }}
+          transition={{ duration: 0.6 }}
+          className="flex flex-col md:flex-row items-center md:items-stretch gap-8"
+        >
+          {/* Avatar frame */}
+          <motion.div
+            whileHover={{ scale: 1.02 }}
+            transition={{ type: 'spring', stiffness: 200, damping: 18 }}
+            className="relative w-[160px] h-[160px] md:w-[200px] md:h-[200px] rounded-2xl overflow-hidden shadow-2xl border border-[#1cd8d2]/20"
+          >
+            <img src="/assets/boy.jpg" alt="Profile" className="absolute inset-0 w-full h-full object-cover" />
+          </motion.div>
+
+          {/* Intro texts & stats */}
+          <div className="flex-1 flex flex-col justify-center text-center md:text-left">
+            <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-teal-400 to-blue-500">
+              Gaurav Gupta
+            </h2>
+            <p className="mt-2 text-lg sm:text-xl text-white/90 font-semibold">Full Stack Developer</p>
+            <p className="mt-4 text-gray-300 leading-relaxed max-w-2xl">
+              I code highly interactive frontends, scalable server logic, and optimize assets to absolute perfection. High responsiveness and smooth user journeys are my ultimate goals.
+            </p>
+
+            {/* Stat Cards */}
+            <div className="mt-6 grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 max-w-xl">
+              {stats.map((stat, i) => (
+                <motion.div
+                  key={stat.label}
+                  initial={{ opacity: 0, y: 10 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.3 }}
+                  transition={{ delay: i * 0.05, duration: 0.4 }}
+                  className="rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-center"
+                >
+                  <p className="text-sm text-gray-400">{stat.label}</p>
+                  <p className="text-base font-semibold">{stat.value}</p>
+                </motion.div>
+              ))}
+            </div>
+
+            {/* CTAs */}
+            <div className="mt-6 flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center md:justify-start">
+              <a href="#projects" className="inline-flex items-center justify-center rounded-lg bg-white px-5 py-3 text-black font-semibold hover:bg-gray-200 transition-colors">
+                View Projects
+              </a>
+              <a href="#contact" className="inline-flex items-center justify-center rounded-lg border border-white/20 bg-white/10 px-5 py-3 text-white font-semibold hover:bg-white/20 transition-all">
+                Get In Touch
+              </a>
+            </div>
+          </div>
+        </motion.div>
+
+        {/* Lower layout - Detailed description */}
+        <motion.div
+          initial={{ opacity: 0, x: -30 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, amount: 0.4 }}
+          transition={{ duration: 0.6 }}
+          className="text-center md:text-left"
+        >
+          <h3 className="text-2xl sm:text-3xl font-bold text-white mb-3">About Me</h3>
+          <p className="text-gray-300 leading-relaxed">
+            Highly motivated, detail-oriented engineering graduate specialized in crafting complete custom web ecosystems. I build fluid modern layout solutions optimized beautifully for mobile devices.
+          </p>
+          <p className="mt-4 text-gray-400 leading-relaxed">
+            I love learning emerging web APIs, working with WebGL/Canvas effects, and creating custom physical motion frameworks with Framer Motion.
+          </p>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
+```
+
+---
+
+### 4.3 Endless Ticker Skills (`Skills.jsx`) [219-277]
+This section implements a continuous endless ticker row [218]. It uses high-frequency `useMotionValue` to bypass standard React re-render lag, achieving buttery-smooth performance [242, 243]. Direction controls are automatically bound to scroll, swipe, and trackpad gestures [218, 251, 257]:
+
+```javascript
+import React, { useState, useEffect, useRef } from 'react';
+import { useMotionValue } from 'framer-motion';
+import { motion } from 'framer-motion';
+import { FaJava, FaReact, FaNodeJs, FaPython, FaHtml5, FaCss3Alt, FaGitAlt } from 'react-icons/fa';
+import { SiTailwindcss, SiJavascript, SiFramer } from 'react-icons/si';
+
+export default function Skills() {
+  const skills = [
+    { icon: <FaJava />, name: 'Java' },
+    { icon: <FaReact />, name: 'React' },
+    { icon: <FaNodeJs />, name: 'Node.js' },
+    { icon: <FaPython />, name: 'Python' },
+    { icon: <FaHtml5 />, name: 'HTML5' },
+    { icon: <FaCss3Alt />, name: 'CSS3' },
+    { icon: <SiTailwindcss />, name: 'Tailwind' },
+    { icon: <SiJavascript />, name: 'JavaScript' },
+    { icon: <SiFramer />, name: 'Framer Motion' },
+    { icon: <FaGitAlt />, name: 'Git' },
+  ];
+
+  // Tripled array duplicates seamless infinite continuity [233]
+  const repeatedSkills = [...skills, ...skills, ...skills];
+
+  const [dir, setDir] = useState(-1); // -1 = moving Left, 1 = moving Right [239]
+  const [active, setActive] = useState(false);
+  const sectionRef = useRef(null);
+  const trackRef = useRef(null);
+  const touchY = useRef(null);
+  const x = useMotionValue(0);
+
+  // Intersection Observer bounds [246-249]
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        setActive(entry.isIntersecting && entry.intersectionRatio > 0.1);
+      },
+      { threshold: 0.1 }
+    );
+
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  // Gesture Tracker & Vector Controller [251-258]
+  useEffect(() => {
+    if (!active) return;
+
+    const onWheel = (e) => {
+      setDir(e.deltaY > 0 ? -1 : 1);
+    };
+
+    const onTouchStart = (e) => {
+      touchY.current = e.touches[0].clientY;
+    };
+
+    const onTouchMove = (e) => {
+      if (touchY.current === null) return;
+      const delta = e.touches[0].clientY - touchY.current;
+      setDir(delta > 0 ? 1 : -1);
+      touchY.current = e.touches[0].clientY;
+    };
+
+    window.addEventListener('wheel', onWheel);
+    window.addEventListener('touchstart', onTouchStart);
+    window.addEventListener('touchmove', onTouchMove);
+
+    return () => {
+      window.removeEventListener('wheel', onWheel);
+      window.removeEventListener('touchstart', onTouchStart);
+      window.removeEventListener('touchmove', onTouchMove);
+    };
+  }, [active]);
+
+  // High-Frequency Render Loop using GPU Threading [259-276]
+  useEffect(() => {
+    let id;
+    let last = performance.now();
+    const speed = 80; // Standard sliding speed [260]
+
+    const tick = (now) => {
+      const dt = (now - last) / 1000;
+      last = now;
+
+      const currentX = x.get();
+      const nextX = currentX + speed * dir * dt;
+
+      // Reset coordinates cleanly at mid-scroll width [268-272]
+      const loopWidth = trackRef.current ? trackRef.current.scrollWidth / 2 : 0;
+
+      if (loopWidth > 0) {
+        if (nextX <= -loopWidth) {
+          x.set(nextX + loopWidth);
+        } else if (nextX >= 0) {
+          x.set(nextX - loopWidth);
+        } else {
+          x.set(nextX);
+        }
+      }
+
+      id = requestAnimationFrame(tick);
+    };
+
+    id = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(id);
+  }, [dir, x]);
+
+  return (
+    <section ref={sectionRef} id="skills" className="relative h-[50vh] w-full flex flex-col items-center justify-center bg-black text-white overflow-hidden py-8">
+      {/* Dynamic Blobs */}
+      <div className="absolute top-[25%] left-0 w-[300px] h-[300px] rounded-full bg-gradient-to-r from-purple-800 to-blue-500 opacity-20 blur-[100px] pointer-events-none animate-pulse" />
+      <div className="absolute bottom-[25%] right-0 w-[300px] h-[300px] rounded-full bg-gradient-to-r from-blue-500 to-teal-500 opacity-20 blur-[120px] pointer-events-none animate-pulse" style={{ animationDelay: '500ms' }} />
+
+      <motion.h2
+        initial={{ opacity: 0, y: -30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.1, duration: 0.5 }}
+        className="text-4xl sm:text-5xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-teal-400 via-blue-400 to-purple-600 z-10"
+      >
+        My Skills
+      </motion.h2>
+      <motion.p
+        initial={{ opacity: 0, y: -10 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.1, duration: 0.5 }}
+        className="mt-2 mb-8 text-white/90 text-base sm:text-lg z-10"
+      >
+        Modern Technologies and Stacks I specialize in
+      </motion.p>
+
+      {/* Ticker Stage Container */}
+      <div className="relative w-full overflow-hidden">
+        <motion.div
+          ref={trackRef}
+          style={{ x, willChange: 'transform' }} // Forces GPU acceleration [275, 276]
+          className="flex gap-10 text-6xl text-[#1cd8d2] whitespace-nowrap"
+        >
+          {repeatedSkills.map((skill, index) => (
+            <div key={index} className="flex flex-col items-center gap-2 min-w-[120px]" title={skill.name}>
+              <span className="hover:scale-125 transition-transform duration-300 inline-block">
+                {skill.icon}
+              </span>
+              <p className="text-sm text-gray-300 font-medium tracking-wide">{skill.name}</p>
+            </div>
+          ))}
+        </motion.div>
+      </div>
+    </section>
+  );
+}
+```
+
+---
+
+### 4.4 Projects Showcase (`Projects.jsx`) [278-349]
+Provides a fully optimized, horizontal scroll snapping experience [277]. The screen pins itself and tracks scroll progress with micro-precision [298, 299]. It displays massive typography with responsive scaling [328], linear gradient shadows for image depth [342, 343], and utilizes Vite's media query detection custom hook to serve custom images for mobile screens [280, 292].
+
+```javascript
+import React, { useState, useMemo, useRef, useEffect } from 'react';
+import { useScroll, useMotionValueEvent, AnimatePresence, motion } from 'framer-motion';
+
+// Custom Vite responsive detection hook [280-288]
+function useIsMobile() {
+  const query = '(max-width: 639px)';
+  const [isMobile, setIsMobile] = useState(() => {
+    if (typeof window !== 'undefined') {
+      return window.matchMedia(query).matches;
+    }
+    return false;
+  });
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const mql = window.matchMedia(query);
+    const handler = (e) => setIsMobile(e.matches);
+    mql.addEventListener('change', handler);
+    return () => mql.removeEventListener('change', handler);
+  }, []);
+
+  return isMobile;
+}
+
+export default function Projects() {
+  const isMobile = useIsMobile();
+  const sceneRef = useRef(null);
+
+  const projects = useMemo(
+    () => [
+      {
+        title: 'NK Studio',
+        link: 'https://www.nkstudio.com',
+        bg: '#0d4d3d',
+        image: isMobile ? '/assets/photo1.png' : '/assets/img1.jpg',
+      },
+      {
+        title: 'Gemily',
+        link: 'https://www.gemily.com',
+        bg: '#1a233a',
+        image: isMobile ? '/assets/photo2.png' : '/assets/img2.jpg',
+      },
+      {
+        title: 'Hungry Tiger',
+        link: 'https://www.hungrytiger.com',
+        bg: '#2b101d',
+        image: isMobile ? '/assets/photo3.png' : '/assets/img3.jpg',
+      },
+    ],
+    [isMobile]
+  );
+
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  // Monitor scroll progression [298-300]
+  const { scrollYProgress } = useScroll({
+    target: sceneRef,
+    offset: ['start start', 'end end'],
+  });
+
+  // Calculate project-revealing thresholds [302-306]
+  const thresholds = useMemo(
+    () => projects.map((_, i) => (i + 1) / projects.length),
+    [projects]
+  );
+
+  useMotionValueEvent(scrollYProgress, 'change', (v) => {
+    const idx = thresholds.findIndex((t) => v <= t);
+    if (idx !== -1) {
+      setActiveIndex(idx);
+    } else {
+      setActiveIndex(thresholds.length - 1);
+    }
+  });
+
+  const activeProject = projects[activeIndex];
+
+  return (
+    <section
+      ref={sceneRef}
+      id="projects"
+      className="relative text-white transition-colors duration-500"
+      style={{
+        height: `${100 * projects.length}vh`, // Height scaled dynamically by size [313]
+        backgroundColor: activeProject?.bg || '#000000',
+      }}
+    >
+      {/* Sticky Presentation Container */}
+      <div className="sticky top-0 left-0 h-screen w-full flex flex-col items-center justify-center overflow-hidden">
+        <h2 className="text-3xl sm:text-4xl font-semibold z-10 text-center tracking-wide py-4">
+          My Work
+        </h2>
+
+        {/* Dynamic Display Board */}
+        <div className="relative w-[85%] max-w-[1200px] flex-1 flex items-center justify-center">
+          {projects.map((proj, idx) => {
+            const isCurrent = idx === activeIndex;
+
+            return (
+              <div
+                key={proj.title}
+                className="absolute inset-0 flex flex-col md:flex-row items-center justify-center transition-all duration-500"
+                style={{
+                  opacity: isCurrent ? 1 : 0,
+                  zIndex: isCurrent ? 20 : 0,
+                  transform: isCurrent ? 'translate(-50%, -50%)' : 'translate(-50%, -52%)',
+                  top: '50%',
+                  left: '50%',
+                }}
+              >
+                {/* Project Title Entry Layout */}
+                <div className="absolute top-[-100px] sm:top-[-80px] lg:top-1/2 lg:-translate-y-1/2 left-1/2 -translate-x-1/2 lg:left-[-5%] lg:translate-x-0 z-10 w-full text-center lg:text-left">
+                  <AnimatePresence mode="wait">
+                    {isCurrent && (
+                      <motion.h3
+                        initial={{ opacity: 0, y: -30 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: 30 }}
+                        transition={{ duration: 0.5, ease: 'easeOut' }}
+                        className="text-4xl sm:text-5xl lg:text-6xl font-bold italic tracking-tight text-white/95"
+                      >
+                        {proj.title}
+                      </motion.h3>
+                    )}
+                  </AnimatePresence>
+                </div>
+
+                {/* Project Showcase Image */}
+                <div className="relative w-full h-[62vh] sm:h-[66vh] rounded-2xl overflow-hidden shadow-2xl bg-black/20 border border-white/10">
+                  <img
+                    src={proj.image}
+                    alt={proj.title}
+                    className="w-full h-full object-cover select-none pointer-events-none filter drop-shadow-2xl transition-all duration-300"
+                    loading="lazy"
+                  />
+                  {/* Linear Overlay Gradient for Visual Depth */}
+                  <div className="absolute inset-0 pointer-events-none z-11 bg-gradient-to-b from-transparent to-black/60" />
+                </div>
+
+                {/* Direct Action Anchor */}
+                <div className="absolute bottom-[-60px] sm:bottom-[-40px] z-20">
+                  <a
+                    href={proj.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-block bg-white text-black px-6 py-3 rounded-lg font-semibold shadow-lg hover:bg-gray-200 transition-colors"
+                  >
+                    View Project
+                  </a>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
+```
+
+---
+
+### 4.5 Interactive Experience Timeline (`Experience.jsx`) [350-407]
+A timeline component [350] that renders an elegant horizontal path on desktops (alternating cards vertically on even/odd indexes) and shifts to a vertical timeline on mobile screens [355, 361, 362]. Card animations slide seamlessly based on scroll distance triggers [351]:
+
+```javascript
+import React, { useState, useEffect, useMemo, useRef } from 'react';
+import { useScroll, useTransform, motion } from 'framer-motion';
+
+// Sub-item renderer mapping start-end parameters dynamically [358]
+function ExperienceItem({ exp, idx, start, end, scrollYProgress, isMobile }) {
+  // Map values dynamically based on index bounds [359]
+  const scale = useTransform(scrollYProgress, [start, end], [0.8, 1]);
+  const opacity = useTransform(scrollYProgress, [start, end], [0, 1]);
+  
+  // Custom layout motions based on device type [360, 361, 362]
+  const y = useTransform(scrollYProgress, [start, end], [idx % 2 === 0 ? 30 : -30, 0]);
+  const x = useTransform(scrollYProgress, [start, end], [-20, 0]);
+
+  if (!isMobile) {
+    // Desktop layout [363]
+    return (
+      <div className="relative flex-1 flex justify-center items-center min-w-0">
+        {/* Glow Node [364] */}
+        <motion.div
+          style={{ scale, opacity }}
+          className="w-7 h-7 rounded-full bg-white z-10 shadow-lg"
+        />
+
+        {/* Alternating Card Connector [366] */}
+        <motion.div
+          style={{ opacity }}
+          className={`absolute w-[3px] bg-white/40 ${idx % 2 === 0 ? '-top-8' : '-bottom-8'}`}
+          style={{ height: '40px', opacity }}
+        />
+
+        {/* Content Box [367, 368] */}
+        <motion.article
+          style={{ opacity, y }}
+          className={`absolute w-[320px] p-7 rounded-xl border border-white/20 bg-gray-900/80 backdrop-blur-md shadow-lg ${
+            idx % 2 === 0 ? 'bottom-12' : 'top-12'
+          }`}
+        >
+          <h3 className="text-xl font-semibold">{exp.role}</h3>
+          <p className="text-sm text-gray-400">{exp.company} | {exp.duration}</p>
+          <p className="mt-2 text-sm text-gray-300 break-words">{exp.desc}</p>
+        </motion.article>
+      </div>
+    );
+  }
+
+  // Mobile layout [373-378]
+  return (
+    <div className="relative flex items-start w-full">
+      {/* Glow Node */}
+      <motion.div
+        style={{ scale, opacity }}
+        className="absolute -left-[14px] top-3 w-7 h-7 rounded-full bg-white z-10 shadow-lg"
+      />
+
+      {/* Content Box */}
+      <motion.article
+        style={{ opacity, x }}
+        className="w-full bg-gray-900/80 backdrop-blur-md border border-white/10 rounded-xl p-5 ml-6 max-w-md shadow-lg"
+      >
+        <h3 className="text-lg font-semibold">{exp.role}</h3>
+        <p className="text-sm text-gray-400 mb-2">{exp.company} | {exp.duration}</p>
+        <p className="text-sm text-gray-300 break-words">{exp.desc}</p>
+      </motion.article>
+    </div>
+  );
+}
+
+export default function Experience() {
+  const containerRef = useRef(null);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth < 768);
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
+
+  const experiences = useMemo(
+    () => [
+      { role: 'Senior Developer', company: 'Brained Mentors', duration: '2024 - Present', desc: 'Managed full scale microservices architecture and developed highly optimized state management.' },
+      { role: 'Web Developer', company: 'Tech Inc', duration: '2022 - 2024', desc: 'Engineered smooth, elegant browser interactions using Vite and React with clean styling models.' },
+      { role: 'Frontend Intern', company: 'StartUp Labs', duration: '2021 - 2022', desc: 'Crafted dynamic canvas-based mathematical visualizations and accelerated site rendering.' },
+    ],
+    []
+  );
+
+  // Dynamic layout height mapping [382]
+  const containerHeight = isMobile ? 160 * experiences.length : 120 * experiences.length;
+
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ['start start', 'end end'],
+  });
+
+  const thresholds = useMemo(
+    () => experiences.map((_, i) => (i + 1) / experiences.length),
+    [experiences]
+  );
+
+  const lineSize = useTransform(scrollYProgress, (v) => `${v * 100}%`);
+
+  return (
+    <section
+      ref={containerRef}
+      id="experience"
+      className="relative bg-black text-white"
+      style={{ height: `${containerHeight}vh` }}
+    >
+      <div className="sticky top-0 left-0 h-screen w-full flex flex-col items-center justify-center overflow-hidden">
+        <h2 className="text-4xl sm:text-5xl font-bold text-center mb-8 py-5">
+          Work Experience
+        </h2>
+
+        {/* Desktop timeline stage */}
+        {!isMobile ? (
+          <div className="relative w-full max-w-7xl mx-auto px-6 flex flex-col gap-12 justify-center items-center flex-1 py-10">
+            {/* Background Path */}
+            <div className="absolute w-full h-[6px] bg-white/15 rounded-full pointer-events-none" />
+            {/* Animated Solid Path */}
+            <motion.div
+              style={{ width: lineSize }}
+              className="absolute left-0 h-[6px] bg-white rounded-full origin-left pointer-events-none"
+            />
+
+            <div className="relative w-full flex justify-between items-center">
+              {experiences.map((exp, idx) => {
+                const start = idx === 0 ? 0 : thresholds[idx - 1];
+                const end = thresholds[idx];
+                return (
+                  <ExperienceItem
+                    key={idx}
+                    exp={exp}
+                    idx={idx}
+                    start={start}
+                    end={end}
+                    scrollYProgress={scrollYProgress}
+                    isMobile={false}
+                  />
+                );
+              })}
+            </div>
+          </div>
+        ) : (
+          /* Mobile timeline stage */
+          <div className="relative w-full max-w-md mx-auto flex items-stretch py-10 px-6 flex-1">
+            {/* Background Path */}
+            <div className="absolute left-[20px] top-0 bottom-0 w-[6px] bg-white/15 rounded-full" />
+            {/* Animated Solid Path */}
+            <motion.div
+              style={{ height: lineSize }}
+              className="absolute left-[20px] top-0 w-[6px] bg-white rounded-full origin-top"
+            />
+
+            <div className="flex flex-col gap-10 w-full pl-6">
+              {experiences.map((exp, idx) => {
+                const start = idx === 0 ? 0 : thresholds[idx - 1];
+                const end = thresholds[idx];
+                return (
+                  <ExperienceItem
+                    key={idx}
+                    exp={exp}
+                    idx={idx}
+                    start={start}
+                    end={end}
+                    scrollYProgress={scrollYProgress}
+                    isMobile={true}
+                  />
+                );
+              })}
+            </div>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
+```
+
+---
+
+### 4.6 Client Reviews (`Testimonials.jsx`) [408-421]
+Renders client feedback [408] in a balanced structural responsive grid [414], implementing tilt-shift card scale-ups on mouse hover to provide high interactive tactile feedback [417, 418]:
+
+```javascript
+import React from 'react';
+import { motion } from 'framer-motion';
+
+export default function Testimonials() {
+  const testimonials = [
+    { name: 'Aniket', role: 'CTO, TechLabs', review: 'Gaurav delivered an incredibly polished product under incredibly tight schedules. High professionalism throughout.', image: '/assets/m1.png' },
+    { name: 'Sarah', role: 'Director, WebSols', review: 'The dynamic particles and scroll timings are beautiful. Absolutely phenomenal user interaction rates.', image: '/assets/w1.png' },
+  ];
+
+  return (
+    <section id="testimonials" className="relative min-h-screen w-full flex flex-col items-center justify-center bg-black text-white py-20 px-6">
+      <motion.h2
+        initial={{ opacity: 0, y: -50 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6 }}
+        className="text-4xl sm:text-5xl font-bold mb-16 text-center"
+      >
+        What People Say
+      </motion.h2>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-10 w-full max-w-6xl">
+        {testimonials.map((t, idx) => (
+          <motion.div
+            key={t.name}
+            initial={{ opacity: 0, y: 50 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: idx * 0.2, duration: 0.5 }}
+            whileHover={{ scale: 1.05, rotate: -1 }} // Card tilt-shift hover [418]
+            className="rounded-2xl border border-white/20 bg-white/10 backdrop-blur-lg p-6 flex flex-col items-center text-center shadow-lg transition-transform duration-500"
+          >
+            <img
+              src={t.image}
+              alt={t.name}
+              className="w-20 h-20 rounded-full border-2 border-white/40 object-cover mb-4"
+              loading="lazy"
+            />
+            <p className="text-gray-300 italic mb-4">"{t.review}"</p>
+            <h3 className="text-lg font-semibold">{t.name}</h3>
+            <p className="text-sm text-gray-400">{t.role}</p>
+          </motion.div>
+        ))}
+      </div>
+    </section>
+  );
+}
+```
+
+---
+
+### 4.7 Secure Contact Desk (`Contact.jsx`) [422-489]
+Provides a functional gateway linked to EmailJS, allowing clients to send messages securely [422, 425]. It includes floating visual layout loops for structural aesthetics [455], field validation with error handling [440], and a numbers-only budget validation regex to safeguard performance fields [435, 436]:
+
+```javascript
+import React, { useState } from 'react';
+import { motion } from 'framer-motion';
+import emailjs from '@emailjs/browser';
+import ParticlesBackground from '../components/ParticlesBackground';
+
+export default function Contact() {
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    service: '',
+    budget: '',
+    idea: '',
+  });
+
+  const [errors, setErrors] = useState({});
+  const [status, setStatus] = useState(''); // 'sending', 'success', 'error'
+
+  // Restrict budget inputs exclusively to numerical values [435, 436]
+  const handleBudgetChange = (e) => {
+    const val = e.target.value;
+    if (val && !/^[0-9]+$/.test(val)) {
+      return; // Rejects letters or custom special letters [437]
+    }
+    setFormData((prev) => ({ ...prev, budget: val }));
+  };
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+    if (errors[name]) {
+      setErrors((prev) => ({ ...prev, [name]: '' }));
+    }
+  };
+
+  const validateForm = () => {
+    let tempErrors = {};
+    if (!formData.name.trim()) tempErrors.name = 'Please state your name.';
+    if (!formData.email.trim()) tempErrors.email = 'Please provide an email.';
+    if (!formData.service) tempErrors.service = 'Please select a service.';
+    if (formData.service !== 'Other' && !formData.budget.trim()) {
+      tempErrors.budget = 'Please define an budget scale.'; // Budget required for specific services [443, 444]
+    }
+    if (!formData.idea.trim()) tempErrors.idea = 'Please describe your concept.';
+
+    setErrors(tempErrors);
+    return Object.keys(tempErrors).length === 0;
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (!validateForm()) return;
+
+    setStatus('sending');
+
+    try {
+      // Connects cleanly to Vite environmental secrets [430-432, 448-449]
+      await emailjs.send(
+        import.meta.env.VITE_SERVICE_ID,
+        import.meta.env.VITE_TEMPLATE_ID,
+        {
+          ...formData,
+          from_name: formData.name,
+          reply_to: formData.email,
+        },
+        import.meta.env.VITE_PUBLIC_KEY
+      );
+
+      setStatus('success');
+      setFormData({ name: '', email: '', service: '', budget: '', idea: '' });
+    } catch (err) {
+      console.error(err);
+      setStatus('error');
+    }
+  };
+
+  return (
+    <section id="contact" className="relative min-h-screen w-full flex flex-col lg:flex-row items-center justify-center bg-black text-white py-20 px-6 gap-10">
+      <ParticlesBackground />
+
+      {/* Floating Astronaut Image */}
+      <motion.div
+        initial={{ opacity: 0, x: -50 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6 }}
+        className="w-full lg:w-1/2 flex justify-center"
+      >
+        <motion.img
+          animate={{ y: [0, -10, 0] }}
+          transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }} // Anti-gravity floating loop [455]
+          src="/assets/astra.png"
+          alt="Contact"
+          className="w-72 lg:w-114 rounded-2xl shadow-lg"
+        />
+      </motion.div>
+
+      {/* Modern Form Layout */}
+      <motion.div
+        initial={{ opacity: 0, x: 50 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6 }}
+        className="w-full lg:w-1/2 bg-white/5 backdrop-blur-md rounded-2xl p-8 border border-white/10 shadow-lg"
+      >
+        <h2 className="text-3xl font-bold mb-6">Let's Work Together</h2>
+
+        <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+          {/* Name Field */}
+          <div className="flex flex-col">
+            <label className="mb-1 text-sm font-medium">Your Name <span className="text-red-500">*</span></label>
+            <input
+              type="text"
+              name="name"
+              value={formData.name}
+              onChange={handleChange}
+              placeholder="Your Name"
+              className={`p-3 rounded-lg bg-white/10 border ${errors.name ? 'border-red-500' : 'border-gray-500'} focus:outline-none focus:border-blue-500`}
+            />
+            {errors.name && <span className="text-xs text-red-500 mt-1">{errors.name}</span>}
+          </div>
+
+          {/* Email Field */}
+          <div className="flex flex-col">
+            <label className="mb-1 text-sm font-medium">Your Email <span className="text-red-500">*</span></label>
+            <input
+              type="email"
+              name="email"
+              value={formData.email}
+              onChange={handleChange}
+              placeholder="Your Email"
+              className={`p-3 rounded-lg bg-white/10 border ${errors.email ? 'border-red-500' : 'border-gray-500'} focus:outline-none focus:border-blue-500`}
+            />
+            {errors.email && <span className="text-xs text-red-500 mt-1">{errors.email}</span>}
+          </div>
+
+          {/* Service Dropdown */}
+          <div className="flex flex-col">
+            <label className="mb-1 text-sm font-medium">Service Needed <span className="text-red-500">*</span></label>
+            <select
+              name="service"
+              value={formData.service}
+              onChange={handleChange}
+              className={`p-3 rounded-lg bg-white/10 border ${errors.service ? 'border-red-500' : 'border-gray-500'} focus:outline-none text-black`}
+            >
+              <option value="" disabled>Select Service</option>
+              <option value="Web Development" className="text-black">Web Development</option>
+              <option value="Mobile Application" className="text-black">Mobile Application</option>
+              <option value="Other" className="text-black">Other</option>
+            </select>
+            {errors.service && <span className="text-xs text-red-500 mt-1">{errors.service}</span>}
+          </div>
+
+          {/* Conditional Budget Field */}
+          {formData.service && formData.service !== 'Other' && (
+            <div className="flex flex-col">
+              <label className="mb-1 text-sm font-medium">Budget <span className="text-red-500">*</span></label>
+              <input
+                type="text"
+                name="budget"
+                value={formData.budget}
+                onChange={handleBudgetChange}
+                placeholder="Your Budget ($)"
+                className={`p-3 rounded-lg bg-white/10 border ${errors.budget ? 'border-red-500' : 'border-gray-500'} focus:outline-none`}
+              />
+              {errors.budget && <span className="text-xs text-red-500 mt-1">{errors.budget}</span>}
+            </div>
+          )}
+
+          {/* Concept/Idea Field */}
+          <div className="flex flex-col">
+            <label className="mb-1 text-sm font-medium">Your Idea <span className="text-red-500">*</span></label>
+            <textarea
+              name="idea"
+              rows="5"
+              value={formData.idea}
+              onChange={handleChange}
+              placeholder="Explain your project..."
+              className={`p-3 rounded-lg bg-white/10 border ${errors.idea ? 'border-red-500' : 'border-gray-500'} focus:outline-none`}
+            />
+            {errors.idea && <span className="text-xs text-red-500 mt-1">{errors.idea}</span>}
+          </div>
+
+          {/* Status Display Area */}
+          {status && (
+            <div className={`text-sm font-medium ${status === 'success' ? 'text-green-400' : status === 'error' ? 'text-red-400' : 'text-yellow-400'}`}>
+              {status === 'sending' && 'Sending message...'}
+              {status === 'success' && 'Message sent successfully! ✔'}
+              {status === 'error' && 'Something went wrong. Please try again.'}
+            </div>
+          )}
+
+          <motion.button
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            disabled={status === 'sending'}
+            type="submit"
+            className="p-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg shadow-md transition-colors"
+          >
+            {status === 'sending' ? 'Sending...' : 'Send Message'}
+          </motion.button>
+        </form>
+      </motion.div>
+    </section>
+  );
+}
+```
+
+---
+
+### 4.8 Footer Section (`Footer.jsx`) [490-511]
+Provides ambient glowing background fields [508], huge typography responsive scaling bounds using Tailwind and CSS `clamp()` [497], and uses standard native Javascript parameters to fetch the local year instantly, keeping copyright tags accurate automatically [506, 507]:
+
+```javascript
+import React from 'react';
+import { motion } from 'framer-motion';
+import { FaTwitter, FaLinkedin, FaGithub } from 'react-icons/fa';
+
+export default function Footer() {
+  const socialLinks = [
+    { icon: <FaTwitter />, url: 'https://twitter.com', label: 'Twitter' },
+    { icon: <FaLinkedin />, url: 'https://linkedin.com', label: 'LinkedIn' },
+    { icon: <FaGithub />, url: 'https://github.com', label: 'GitHub' },
+  ];
+
+  const iconVariants = {
+    initial: { scale: 1, filter: 'drop-shadow(0px 0px 0px rgba(0,0,0,0))' },
+    hover: {
+      scale: 1.2,
+      y: -3,
+      filter: 'drop-shadow(0px 8px 18px rgba(13, 138, 204, 0.45))',
+      transition: { type: 'spring', stiffness: 300, damping: 15 },
+    },
+    tap: { scale: 0.95, y: 0 },
+  };
+
+  return (
+    <footer className="relative bg-black text-white overflow-hidden py-16 px-4 flex flex-col items-center">
+      {/* Decorative Radial Background Shadows [508, 509, 510] */}
+      <div className="absolute inset-0 pointer-events-none z-0" style={{
+        background: 'radial-gradient(circle at 55% 60%, rgba(13, 138, 204, 0.15) 0%, transparent 70%)'
+      }} />
+      <div className="absolute inset-0 pointer-events-none z-0" style={{
+        background: 'radial-gradient(circle at 50% 55%, rgba(16, 185, 129, 0.15) 0%, transparent 70%)'
+      }} />
+
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8 }}
+        className="relative z-10 flex flex-col items-center gap-6 max-w-7xl w-full text-center"
+      >
+        {/* Responsive Typography Sizing using clamp() [497] */}
+        <h1
+          style={{
+            fontSize: 'clamp(3rem, 5vw, 14rem)',
+            letterSpacing: '0.02em',
+            lineHeight: 0.9,
+            textShadow: '0px 2px 18px rgba(0, 0, 0, 0.45)',
+          }}
+          className="font-bold text-white select-none whitespace-nowrap"
+        >
+          Gaurav Gupta
+        </h1>
+
+        {/* Decorative Divider [499, 500] */}
+        <div className="h-[3px] w-24 sm:w-32 bg-gradient-to-r from-teal-400 via-cyan-300 to-emerald-400 rounded-full" />
+
+        {/* Social Icons [500-504] */}
+        <div className="flex gap-5 text-2xl">
+          {socialLinks.map((link) => (
+            <motion.a
+              key={link.label}
+              href={link.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              variants={iconVariants}
+              initial="initial"
+              whileHover="hover"
+              whileTap="tap"
+              className="text-gray-300 hover:text-white"
+              aria-label={link.label}
+            >
+              {link.icon}
+            </motion.a>
+          ))}
+        </div>
+
+        {/* Motivating Motto Tag [505] */}
+        <p className="text-gray-300 italic max-w-xl text-sm sm:text-base px-4">
+          "The best way to predict the future is to invent it."
+        </p>
+
+        {/* Auto-Updating Copyright Timestamp Function [506, 507] */}
+        <p className="text-xs text-gray-400 mt-4">
+          &copy; {new Date().getFullYear()} Gaurav Gupta. All Rights Reserved.
+        </p>
+      </motion.div>
+    </footer>
+  );
+}
+```
+
+---
+
+## 5. Deployment Framework [512-518]
+
+Once development is completed, compile the project into optimized, production-ready static assets [513]:
+
+```bash
+npm run build
+```
+
+This compiles your application into a `/dist` directory [513].
+
+### Paid Custom Domain Deployment (Hostinger File Manager) [514-516]
+1. Purchase web hosting from Hostinger with a free professional domain (e.g., `gauravbits.in`) [8, 9].
+2. Open the **File Manager** on Hostinger under your domain [514].
+3. Navigate to the `public_html` directory [514]. Delete any existing default template placeholders [515].
+4. Upload all files from your local build `/dist` directory: the assets folder, `index.html`, and resources [515, 516].
+5. Your custom professional site is now live immediately [516]!
+
+### Free Deployment Option (Netlify Static Publishing) [517, 518]
+1. Sign up/Log in to **Netlify** [517].
+2. Navigate to **Add New Site** and select **Deploy Manually** [517].
+3. Drag and drop your completed local `/dist` folder directly onto the screen upload target [517].
+4. Go to site settings and choose **Change Site Name** to custom map your free site URL [518].

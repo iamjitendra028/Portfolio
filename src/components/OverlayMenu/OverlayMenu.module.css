@@ -1,0 +1,52 @@
+.overlayContainer {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  background-color: rgba(3, 10, 6, 0.95);
+  overflow: hidden;
+}
+
+.closeBtn {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  color: white;
+  background: none;
+  border: none;
+  cursor: pointer;
+  z-index: 110;
+  padding: 10px;
+}
+
+.menuList {
+  display: flex;
+  flex-direction: column;
+  gap: 30px; /* Increased gap */
+  text-align: center;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.menuItem {
+  list-style: none;
+}
+
+.menuLink {
+  font-size: 3.5rem; /* Larger text */
+  color: white;
+  font-weight: 700; /* Bolder text */
+  text-decoration: none;
+  transition: all 0.3s ease;
+  display: inline-block;
+  letter-spacing: -1px;
+}
+
+.menuLink:hover {
+  color: #ff66b2; /* Pink hover to match image */
+  transform: scale(1.05); /* Slight pop effect */
+  text-shadow: 0 0 15px rgba(255, 102, 178, 0.5); /* Pink glow */
+}

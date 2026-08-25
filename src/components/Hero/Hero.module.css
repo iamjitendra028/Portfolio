@@ -1,0 +1,336 @@
+.heroSection {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  padding-top: 100px;
+}
+
+.heroContent {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  position: relative;
+  z-index: 2;
+}
+
+.textContent {
+  flex: 1;
+  max-width: 600px;
+}
+
+.badge {
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: #fff;
+  margin-bottom: 1rem;
+  opacity: 0.9;
+}
+
+.title {
+  font-size: 4.5rem;
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+}
+
+.nameHighlight {
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  background-image: linear-gradient(to right, #2dd4bf, #60a5fa, #9333ea);
+  text-shadow: 0 0 20px rgba(255,255,255,0.1);
+}
+
+.description {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: #a0aab2;
+  margin-bottom: 2.5rem;
+  max-width: 90%;
+}
+
+.buttonGroup {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 3rem;
+}
+
+.primaryBtn {
+  background: linear-gradient(90deg, #1cf2b4 0%, #0db885 100%);
+  color: #030a06;
+  padding: 0.8rem 2rem;
+  border-radius: 30px;
+  font-weight: 700;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 20px rgba(28, 242, 180, 0.4);
+}
+
+.primaryBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 30px rgba(28, 242, 180, 0.6);
+}
+
+.secondaryBtn {
+  background: #fff;
+  color: #030a06;
+  padding: 0.8rem 2rem;
+  border-radius: 30px;
+  font-weight: 700;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.secondaryBtn:hover {
+  background: #f0f0f0;
+  transform: translateY(-2px);
+}
+
+.socialLinks {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.socialIcon {
+  color: #fff;
+  opacity: 0.7;
+  transition: all 0.3s ease;
+}
+
+.socialIcon:hover {
+  opacity: 1;
+  color: #1cf2b4;
+  transform: translateY(-2px);
+}
+
+.imageContent {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+  position: relative;
+}
+
+/* 3D Holographic Card */
+.hologramCard {
+  position: relative;
+  width: 420px;
+  height: 520px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s ease-out;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.mascotWrapper {
+  position: relative;
+  width: 340px;
+  height: 440px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20px;
+  overflow: hidden;
+  background: rgba(28, 242, 180, 0.03);
+  border: 1px solid rgba(28, 242, 180, 0.15);
+  backdrop-filter: blur(10px);
+  z-index: 3;
+}
+
+.mascotImg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  position: relative;
+  z-index: 2;
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Holographic glow */
+.hologramGlow {
+  position: absolute;
+  inset: -30px;
+  background: radial-gradient(
+    circle at center,
+    rgba(28, 242, 180, 0.2) 0%,
+    rgba(77, 166, 255, 0.1) 30%,
+    transparent 70%
+  );
+  z-index: 1;
+  filter: blur(30px);
+  transition: opacity 0.3s ease;
+  animation: glowPulse 4s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+/* Orbit rings */
+.orbitRing1, .orbitRing2, .orbitRing3 {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid;
+  pointer-events: none;
+}
+
+.orbitRing1 {
+  width: 380px;
+  height: 380px;
+  border-color: rgba(28, 242, 180, 0.12);
+  animation: orbitSpin 12s linear infinite;
+  transform: rotateX(65deg);
+}
+
+.orbitRing2 {
+  width: 420px;
+  height: 420px;
+  border-color: rgba(77, 166, 255, 0.08);
+  animation: orbitSpin 18s linear infinite reverse;
+  transform: rotateX(70deg) rotateZ(30deg);
+}
+
+.orbitRing3 {
+  width: 460px;
+  height: 460px;
+  border-color: rgba(147, 51, 234, 0.06);
+  animation: orbitSpin 25s linear infinite;
+  transform: rotateX(60deg) rotateZ(-20deg);
+}
+
+@keyframes orbitSpin {
+  0% { transform: rotateX(65deg) rotateZ(0deg); }
+  100% { transform: rotateX(65deg) rotateZ(360deg); }
+}
+
+/* Hologram scanline */
+.hologramScanline {
+  position: absolute;
+  left: 10%;
+  width: 80%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(28, 242, 180, 0.4), transparent);
+  z-index: 10;
+  animation: scanMove 3s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes scanMove {
+  0%, 100% { top: 10%; opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  50% { top: 90%; }
+}
+
+/* Corner brackets */
+.bracket {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-color: rgba(28, 242, 180, 0.4);
+  border-style: solid;
+  border-width: 0;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.bracketTL {
+  top: 30px;
+  left: 30px;
+  border-top-width: 2px;
+  border-left-width: 2px;
+}
+
+.bracketTR {
+  top: 30px;
+  right: 30px;
+  border-top-width: 2px;
+  border-right-width: 2px;
+}
+
+.bracketBL {
+  bottom: 30px;
+  left: 30px;
+  border-bottom-width: 2px;
+  border-left-width: 2px;
+}
+
+.bracketBR {
+  bottom: 30px;
+  right: 30px;
+  border-bottom-width: 2px;
+  border-right-width: 2px;
+}
+
+.particleBg {
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background-image: 
+    radial-gradient(circle at 20% 30%, rgba(255,255,255,0.03) 1px, transparent 1px),
+    radial-gradient(circle at 70% 60%, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 100px 100px;
+  z-index: 1;
+  animation: drift 100s linear infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+  100% { transform: translateY(0px); }
+}
+
+@keyframes drift {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@media (max-width: 968px) {
+  .heroContent {
+    flex-direction: column;
+    text-align: center;
+    padding-top: 4rem;
+  }
+  
+  .title {
+    font-size: 3.5rem;
+  }
+  
+  .description {
+    margin: 0 auto 2.5rem auto;
+  }
+  
+  .buttonGroup {
+    justify-content: center;
+  }
+  
+  .socialLinks {
+    justify-content: center;
+  }
+  
+  .imageContent {
+    margin-top: 3rem;
+    justify-content: center;
+  }
+  
+  .hologramCard {
+    width: 300px;
+    height: 400px;
+  }
+
+  .mascotWrapper {
+    width: 260px;
+    height: 340px;
+  }
+
+  .orbitRing1 { width: 280px; height: 280px; }
+  .orbitRing2 { width: 310px; height: 310px; }
+  .orbitRing3 { width: 340px; height: 340px; }
+}

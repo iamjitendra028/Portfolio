@@ -1,0 +1,209 @@
+.certsSection {
+  padding: 120px 20px 60px;
+  background-color: transparent;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.sectionTitle {
+  font-size: 3rem;
+  font-weight: 700;
+  margin: 0 auto 50px auto;
+  text-align: center;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  background-image: linear-gradient(to right, #2dd4bf, #60a5fa, #9333ea);
+  width: max-content;
+}
+
+.subTitle {
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin-bottom: 30px;
+  color: #fff;
+  border-left: 3px solid #1cf2b4;
+  padding-left: 12px;
+  letter-spacing: 0.5px;
+  text-align: left;
+}
+
+/* Badge Layout Styles */
+.badgeSection {
+  margin-bottom: 60px;
+}
+
+.badgeGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+  justify-content: center;
+}
+
+.badgeLink {
+  text-decoration: none;
+  display: block;
+}
+
+.badgeCard {
+  background: rgba(10, 22, 16, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  padding: 30px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  height: 380px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.3s ease;
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+.badgeCard:hover {
+  border-color: rgba(28, 242, 180, 0.3);
+}
+
+.imageWrapper {
+  width: 150px;
+  height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+  position: relative;
+  z-index: 2;
+}
+
+.badgeImg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 0 10px rgba(28, 242, 180, 0.15));
+  transition: transform 0.3s ease;
+}
+
+.badgeCard:hover .badgeImg {
+  transform: scale(1.05);
+}
+
+.badgeInfo {
+  margin-top: auto;
+  position: relative;
+  z-index: 2;
+}
+
+.badgeTitleText {
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 6px;
+  line-height: 1.4;
+  height: 48px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.badgeIssuerText {
+  font-size: 13px;
+  font-weight: 500;
+  color: #1cf2b4;
+  opacity: 0.8;
+  letter-spacing: 0.5px;
+}
+
+/* Hover reveal overlay */
+.badgeHoverOverlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(3, 10, 6, 0.95);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  z-index: 5;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.badgeCard:hover .badgeHoverOverlay {
+  opacity: 1;
+}
+
+.verifyLinkText {
+  font-size: 12px;
+  font-weight: 700;
+  color: #1cf2b4;
+  letter-spacing: 2px;
+  display: flex;
+  align-items: center;
+}
+
+/* Text Certifications Section */
+.additionalSection {
+  margin-top: 40px;
+}
+
+.certsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+}
+
+.certCard {
+  background: rgba(10, 22, 16, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 30px;
+  text-align: center;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  transition: border-color 0.3s ease;
+}
+
+.certCard:hover {
+  border-color: rgba(77, 166, 255, 0.3);
+}
+
+.iconWrapper {
+  margin-bottom: 20px;
+  background: rgba(77, 166, 255, 0.1);
+  padding: 15px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.certTitle {
+  font-size: 18px;
+  color: #fff;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.certProvider {
+  font-size: 14px;
+  color: #aaa;
+  font-weight: 500;
+}
+
+@media (max-width: 768px) {
+  .sectionTitle {
+    font-size: 2.25rem;
+  }
+}

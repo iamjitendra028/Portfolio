@@ -1,0 +1,164 @@
+.workSection {
+  padding: 120px 20px 60px;
+  background-color: transparent;
+  min-height: 100vh;
+}
+
+.workHeader {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.sectionTitle {
+  font-size: 3rem;
+  font-weight: 700;
+  margin: 0 auto 10px auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  background-image: linear-gradient(to right, #2dd4bf, #60a5fa, #9333ea);
+  width: max-content;
+}
+
+.sectionSubtitle {
+  color: #aaa;
+  font-size: 16px;
+}
+
+.projectsContainer {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 25px;
+}
+
+.loader {
+  color: #4da6ff;
+  font-size: 18px;
+  text-align: center;
+  grid-column: 1 / -1;
+  padding: 50px;
+}
+
+.projectLink {
+  text-decoration: none;
+  display: block;
+  height: 100%;
+}
+
+.projectCard {
+  background: rgba(10, 22, 16, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  height: 290px;
+  max-height: 290px;
+  transition: border-color 0.3s ease;
+  position: relative;
+  z-index: 1;
+  transform: translateZ(0);
+  will-change: transform;
+  overflow: hidden;
+}
+
+.projectCard:hover {
+  border-color: rgba(77, 166, 255, 0.4);
+}
+
+.projectHoverOverlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(3, 10, 6, 0.95);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  z-index: 5;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.projectCard:hover .projectHoverOverlay {
+  opacity: 1;
+}
+
+.viewLinkText {
+  font-size: 12px;
+  font-weight: 700;
+  color: #1cf2b4;
+  letter-spacing: 2px;
+  display: flex;
+  align-items: center;
+}
+
+.projectCard:hover .folderIcon {
+  color: #fff;
+}
+
+.projectTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.folderIcon {
+  transition: color 0.3s ease;
+}
+
+.projectLinks {
+  display: flex;
+  gap: 15px;
+}
+
+.iconLink {
+  color: #aaa;
+  transition: color 0.3s ease;
+}
+
+.iconLink:hover {
+  color: #4da6ff;
+}
+
+.projectTitleText {
+  color: #fff;
+  font-size: 19px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  text-transform: capitalize;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.projectDescription {
+  color: #ccc;
+  font-size: 13.5px;
+  line-height: 1.5;
+  margin-bottom: 18px;
+  flex-grow: 1;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.projectTech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.techTag {
+  background: rgba(77, 166, 255, 0.1);
+  color: #4da6ff;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  font-family: monospace;
+}

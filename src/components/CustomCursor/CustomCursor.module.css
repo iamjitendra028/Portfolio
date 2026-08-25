@@ -1,0 +1,68 @@
+.cursorDot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  background-color: #ff4d4d;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 10000;
+}
+
+.cursorOutline {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 40px;
+  height: 40px;
+  border: 2px solid;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Gun target crosshairs */
+.crosshairTop, .crosshairBottom, .crosshairLeft, .crosshairRight {
+  position: absolute;
+  pointer-events: none;
+}
+
+.crosshairTop {
+  top: -8px;
+  left: 50%;
+  width: 2px;
+  height: 12px;
+  transform: translateX(-50%);
+}
+
+.crosshairBottom {
+  bottom: -8px;
+  left: 50%;
+  width: 2px;
+  height: 12px;
+  transform: translateX(-50%);
+}
+
+.crosshairLeft {
+  left: -8px;
+  top: 50%;
+  width: 12px;
+  height: 2px;
+  transform: translateY(-50%);
+}
+
+.crosshairRight {
+  right: -8px;
+  top: 50%;
+  width: 12px;
+  height: 2px;
+  transform: translateY(-50%);
+}
+
+/* Hide cursor on mobile devices where it's not needed */
+@media (max-width: 768px) {
+  .cursorDot, .cursorOutline {
+    display: none;
+  }
+}
