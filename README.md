@@ -1,16 +1,76 @@
-# React + Vite
+# JITENDRA PRAJAPAT | Cybersecurity & SOC Analyst Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A high-performance, responsive 3D developer portfolio showcasing security operations, VAPT auditing, and verified professional digital credentials.
 
-Currently, two official plugins are available:
+![Hero Showcase](screenshot.png)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## ⚡ Live Demonstration
+*   **Web App URL**: [Jitendra Prajapat Portfolio](https://github.com/iamjitendra028/Portfolio)
+*   **LinkedIn**: [Jitendra Prajapat Profile](https://www.linkedin.com/in/iamjitendra028)
+*   **X (formerly Twitter)**: [@iamjitendra028](https://x.com/iamjitendra028)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the Oxlint configuration
+## 🌟 Key Features
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+### 📡 1. Centered Radar HUD Scan Intro
+A creative, tactical concentric radar scanner that simulates an active security dashboard scan (`000%` to `100%`) before fading smoothly into the main website. Designed flat and straight for clean aesthetics.
+
+### 🛡️ 2. Verified Digital Badges Grid
+Direct links to verified digital badges issued on **Credly** for:
+- 🛡️ **Ethical Hacker** issued by **Cisco**
+- 🛡️ **Google Cybersecurity Professional** issued by **Google / Coursera**
+- 🛡️ **GitHub Foundations** issued by **GitHub**
+
+### 💼 3. Glowing Timeline Pipeline
+A custom scroll-linked interactive timeline indicating education and VAPT internship milestones using animated glowing network nodes.
+
+### 🖥️ 4. Curated Projects Showcase
+- **Cybersecurity Home Lab**: Isolated Active Directory environment configured with a pfSense virtual firewall, Windows Server DC, Kali Linux for threat emulation, and Splunk SIEM logger for centralized audit monitoring.
+- **Integrated Recon Suite**: A comprehensive reconnaissance scanner automating port audits and host discovery.
+- **KeyLogger**: Educational input capture system demonstration.
+- **Sanjeevani Rakta**: Database-driven PHP inventory manager.
+
+### ✉️ 5. Integrated Contact Form & Fallback
+Sends inquiries directly to the email inbox using the **Web3Forms API**, with an automatic, pre-filled `mailto` client launch fallback if the API fails.
+
+---
+
+## 🛠️ Tech Stack & Technologies
+
+- **Core**: React 19, Vite, HTML5, Vanilla CSS Modules
+- **Graphics & 3D**: Three.js, React Three Fiber (`@react-three/fiber`), Framer Motion
+- **Icons**: React Icons (`react-icons`)
+- **Performance**: Promoted GPU layers (`transform: translateZ(0)`, `will-change`), custom non-state cursor springs to prevent UI thread lag.
+
+---
+
+## ⚙️ Setup & Local Installation
+
+### Prerequisites
+Ensure you have **Node.js** (v18+) installed.
+
+### Steps
+1.  **Clone the Repository**:
+    ```bash
+    git clone https://github.com/iamjitendra028/Portfolio.git
+    cd Portfolio
+    ```
+
+2.  **Install Dependencies**:
+    ```bash
+    npm install
+    ```
+
+3.  **Run Development Server**:
+    ```bash
+    npm run dev
+    ```
+    Access the site locally at `http://localhost:5173/`.
+
+4.  **Build for Production**:
+    ```bash
+    npm run build
+    ```
