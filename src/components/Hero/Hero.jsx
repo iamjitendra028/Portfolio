@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { FaGithub, FaLinkedin, FaTwitter, FaDownload, FaEnvelope } from 'react-icons/fa';
 import { TypeAnimation } from 'react-type-animation';
 import styles from './Hero.module.css';
+import avatarImg from '../../assets/avator.png';
 
 const Hero = () => {
   const hologramRef = useRef(null);
@@ -103,7 +104,7 @@ const Hero = () => {
 
             {/* Avatar */}
             <div className={styles.mascotWrapper}>
-              <img src="/src/assets/avator.png" alt="Hero Graphic" className={styles.mascotImg} onError={(e) => e.target.style.display = 'none'} />
+              <img src={avatarImg} alt="Hero Graphic" className={styles.mascotImg} />
             </div>
 
             {/* Holographic glow */}

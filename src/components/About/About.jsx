@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import styles from './About.module.css';
+import profileImg from '../../assets/MY PIC.jpg';
 
 const About = () => {
   return (
@@ -18,7 +19,7 @@ const About = () => {
           <div className={styles.profileCard}>
             <div className={styles.profileImageWrapper}>
               {/* Using the avatar image */}
-              <img src="/src/assets/MY PIC.jpg" alt="Profile" className={styles.profileImg} onError={(e) => e.target.style.display = 'none'} />
+              <img src={profileImg} alt="Profile" className={styles.profileImg} />
             </div>
 
             <div className={styles.profileInfo}>
